@@ -1,5 +1,5 @@
 const EXPERIMENT_CONFIG = Object.freeze({
-  datapipeExperimentId: "",
+  datapipeExperimentId: "NpNbDuBWQkMU",
   studySeconds: 60,
   fixationSeconds: 1,
   distractorSeconds: 60,
