@@ -3,40 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Visual Attention Task</title>
+
   <link rel="stylesheet" href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css">
   <link rel="stylesheet" href="style.css">
+
   <script defer src="https://unpkg.com/jspsych@8.3.0"></script>
   <script defer src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
   <script defer src="https://unpkg.com/@jspsych/extension-pipe@0.2.0"></script>
+
   <script defer src="config.js"></script>
   <script defer src="names.js"></script>
   <script defer src="planner.js"></script>
   <script defer src="experiment.js"></script>
 </head>
+
 <body>
   <main id="setup-screen" class="setup">
     <section class="panel">
-      <h1>Visual Attention Task</h1>
-      <p>This study contains a short visual task and a counting activity, followed by additional instructions. It takes approximately 8–12 minutes.</p>
-      <p>Taking part is voluntary. You may stop at any point by closing this tab. The research team will collect your participant code, your gender selection, and responses to the tasks. Please do not enter your name or contact details as the participant code.</p>
+
       <form id="participant-form">
-        <label for="participant-id">Participant code</label>
-        <input id="participant-id" name="participant_id" required maxlength="60" pattern="[A-Za-z0-9_-]+" title="Use only letters, numbers, underscores, or hyphens" autocomplete="off" placeholder="e.g. P014">
-        <label for="participant-gender">Participant gender</label>
+        <label for="participant-id">Participant ID:</label>
+        <input
+          id="participant-id"
+          name="participant_id"
+          required
+          maxlength="60"
+          pattern="[A-Za-z0-9_-]+"
+          autocomplete="off"
+        >
+
+        <label for="participant-gender">Gender:</label>
         <select id="participant-gender" name="participant_gender" required>
-          <option value="" disabled selected>Please select</option>
+          <option value="" disabled selected>Select</option>
           <option value="male">Male</option>
           <option value="female">Female</option>
         </select>
-        <label class="consent"><input type="checkbox" id="participant-consent" required> I have read the study information above and agree to participate.</label>
-        <button type="submit">Start experiment</button>
+
+        <button type="submit">OK</button>
       </form>
-      <p class="small-muted">Please use a laptop or desktop with a physical keyboard, in a quiet environment.</p>
-      <p id="pilot-warning" class="pilot" hidden>Local test mode: responses will download to this computer. They will <strong>not</strong> be uploaded to a research server.</p>
+
+      <p id="pilot-warning" class="pilot" hidden>
+        Local test mode: responses will download to this computer.
+      </p>
+
       <p id="startup-error" class="error" role="alert" hidden></p>
+
     </section>
   </main>
+
   <div id="experiment-root" hidden></div>
 </body>
 </html>
