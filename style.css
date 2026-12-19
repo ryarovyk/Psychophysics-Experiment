@@ -111,8 +111,8 @@ select:focus-visible {
 }
 
 #experiment-root .jspsych-display-element {
-  background: #080b10;
-  color: #f7f8fb;
+  background: #000;
+  color: #fff;
 }
 
 #experiment-root .jspsych-content {
@@ -125,13 +125,14 @@ select:focus-visible {
   margin-inline: auto;
 }
 
-.task-instructions {
-  font-size: clamp(18px, 2.2vw, 26px);
+.instruction-copy {
+  white-space: pre-line;
+  font-size: clamp(24px, 2.6vw, 31px);
   line-height: 1.65;
-}
-
-.task-instructions h2 {
-  font-size: clamp(24px, 3vw, 34px);
+  color: #fff;
+  width: min(90vw, 800px);
+  margin-inline: auto;
+  padding: 12px;
 }
 
 .task-name {
@@ -148,7 +149,8 @@ select:focus-visible {
 .task-prompt {
   margin-top: 28px;
   color: #e8ecf1;
-  font-size: 24px;
+  font-size: clamp(25px, 2.6vw, 32px);
+  line-height: 1.5;
 }
 
 .task-progress {
@@ -161,7 +163,7 @@ select:focus-visible {
 
 .small-note {
   margin-top: 27px;
-  color: #bac8d6;
+  color: #fff;
   font-size: 17px;
 }
 
@@ -205,11 +207,14 @@ select:focus-visible {
   font-size: 19px;
 }
 
-.confidence-selected {
-  min-height: 36px;
-  margin-top: 22px;
-  color: #d3ecff;
-  font-size: 20px;
+.confidence-ends {
+  width: min(90vw, 700px);
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 17px;
+  color: #fff;
 }
 
 kbd {
