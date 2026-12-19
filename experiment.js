@@ -46,11 +46,13 @@ function randomShapes(stage, number) {
     for (let tries = 0; tries < 65; tries++) {
       x = 9 + Math.random() * 82;
       y = 9 + Math.random() * 82;
+
       const safe = placed.every(other => {
         const dx = (x - other.x) * stage.clientWidth / 100;
         const dy = (y - other.y) * stage.clientHeight / 100;
         return Math.hypot(dx, dy) > (size + other.size) * 0.6 + 12;
       });
+
       if (safe) break;
     }
 
@@ -86,8 +88,13 @@ class ConfidenceRatingPlugin {
         <div class="task-progress">Name ${trial.progress} of 50</div>
         <p class="confidence-question">How confident are you that your answer was correct?</p>
         <input id="confidence-slider" class="confidence-slider" type="range" min="1" max="5" step="1" value="3" aria-label="Confidence rating from 1 to 5">
-        <div class="confidence-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-        <div class="confidence-ends"><span>1 = Not confident at all</span><span>5 = Extremely confident</span></div>
+        <div class="confidence-labels">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        </div>
+        <div class="confidence-ends">
+          <span>1 = Not confident at all</span>
+          <span>5 = Extremely confident</span>
+        </div>
         <p class="small-note">Press 1-5 or click a rating, then press SPACE to continue.</p>
       </div>`;
 
@@ -136,7 +143,9 @@ function startExperiment(participant) {
   const plan = makePlan(NAME_POOL);
   const results = [];
 
-  const hasPipe = /^[A-Za-z0-9]{12}$/.test(EXPERIMENT_CONFIG.datapipeExperimentId);
+  const hasPipe = /^[A-Za-z0-9]{12}$/.test(
+    EXPERIMENT_CONFIG.datapipeExperimentId
+  );
 
   const token = (window.crypto && window.crypto.randomUUID)
     ? window.crypto.randomUUID()
@@ -156,7 +165,10 @@ function startExperiment(participant) {
           <section class="finish">
             <p>The experiment is complete.</p>
             <p>Thank you!</p>
-            <p class="small-note">Your answers have been downloaded to this computer. They were not sent to a research server.</p>
+            <p class="small-note">
+              Your answers have been downloaded to this computer.
+              They were not sent to a research server.
+            </p>
             <button id="download-again">Download CSV again</button>
           </section>`;
 
@@ -181,6 +193,7 @@ function startExperiment(participant) {
         on_save: result => {
           if (!result || !result.ok) {
             downloadCsv(filename, rowsToCsv(results));
+
             root.innerHTML = `
               <section class="finish">
                 <h2>Data upload failed</h2>
@@ -230,8 +243,7 @@ function startExperiment(participant) {
     "NEXT TASK\n\n" +
     "Count BACKWARDS aloud from 100 toward 1 at a normal, steady pace.\n" +
     "Keep counting while the colored shapes are displayed.\n\n" +
-    "The task will begin automatically and last for 60 seconds.",
-    {timed: EXPERIMENT_CONFIG.countingInstructionsSeconds * 1000}
+    "Press SPACE when you are ready to start the 60-second counting task."
   ));
 
   let shapeInterval = null;
@@ -240,8 +252,12 @@ function startExperiment(participant) {
     type: jsPsychHtmlKeyboardResponse,
     stimulus: `
       <section class="task-screen">
-        <p class="task-prompt">Count backwards ALOUD: 100, 99, 98, ...</p>
-        <p class="small-note">Keep a normal, steady pace for the full minute.</p>
+        <p class="task-prompt">
+          Count backwards ALOUD: 100, 99, 98, ...
+        </p>
+        <p class="small-note">
+          Keep a normal, steady pace for the full minute.
+        </p>
         <div id="shape-stage" class="shape-stage"></div>
       </section>`,
     choices: "NO_KEYS",
@@ -350,7 +366,9 @@ window.addEventListener("DOMContentLoaded", () => {
     !/^[A-Za-z0-9]{12}$/.test(EXPERIMENT_CONFIG.datapipeExperimentId)
   ) {
     error.hidden = false;
-    error.textContent = "DataPipe experiment ID is invalid. It must contain exactly 12 letters or digits.";
+    error.textContent =
+      "DataPipe experiment ID is invalid. It must contain exactly 12 letters or digits.";
+
     document.querySelector("#participant-form button").disabled = true;
   }
 
